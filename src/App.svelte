@@ -2,8 +2,10 @@
   import CrashTab from "./lib/components/CrashTab.svelte";
   import ModpackTab from "./lib/components/ModpackTab.svelte";
   import JvmTab from "./lib/components/JvmTab.svelte";
+  import MotdTab from "./lib/components/MotdTab.svelte";
+  import ToolsTab from "./lib/components/ToolsTab.svelte";
 
-  type Tab = "crash" | "modpack" | "jvm";
+  type Tab = "crash" | "modpack" | "jvm" | "motd" | "tools";
   let activeTab = $state<Tab>("crash");
 </script>
 
@@ -19,6 +21,7 @@
 
     <div class="meta-links">
       <span class="badge badge-emerald">Privacidad Total · Sin servidor</span>
+      <a href="https://cosminsrd.github.io/AmoraHub/" target="_blank" rel="noreferrer">AmoraHub</a>
       <a href="https://github.com/CosminSrd/AmoraLauncher" target="_blank" rel="noreferrer">AmoraLauncher</a>
       <a href="https://github.com/CosminSrd/AmoraServer" target="_blank" rel="noreferrer">AmoraServer</a>
     </div>
@@ -30,21 +33,35 @@
       class:active={activeTab === "crash"}
       onclick={() => (activeTab = "crash")}
     >
-      Analizador de Crashes y Logs
+      Crashes y Logs
     </button>
     <button
       class="tab-btn"
       class:active={activeTab === "modpack"}
       onclick={() => (activeTab = "modpack")}
     >
-      Inspector de Modpacks (.mrpack / .zip)
+      Modpacks .mrpack
     </button>
     <button
       class="tab-btn"
       class:active={activeTab === "jvm"}
       onclick={() => (activeTab = "jvm")}
     >
-      Generador de Flags JVM
+      Flags JVM
+    </button>
+    <button
+      class="tab-btn"
+      class:active={activeTab === "motd"}
+      onclick={() => (activeTab = "motd")}
+    >
+      Diseñador MOTD
+    </button>
+    <button
+      class="tab-btn"
+      class:active={activeTab === "tools"}
+      onclick={() => (activeTab = "tools")}
+    >
+      Calculadoras
     </button>
   </nav>
 
@@ -53,8 +70,12 @@
       <CrashTab />
     {:else if activeTab === "modpack"}
       <ModpackTab />
-    {:else}
+    {:else if activeTab === "jvm"}
       <JvmTab />
+    {:else if activeTab === "motd"}
+      <MotdTab />
+    {:else}
+      <ToolsTab />
     {/if}
   </main>
 
